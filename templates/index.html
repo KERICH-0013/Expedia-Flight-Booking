@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fly Emirates – Book Flights</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+    <style>
+        /* ----- Reset & Base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;        /* standard base */
+            line-height: 1.6;
+            background: #f9f9f9;
+            color: #1a1c1c;
+        }
+        a {
+            text-decoration: none;
+        }
+
+        /* ----- Container ----- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- Header ----- */
+        header {
+            background: white;
+            border-bottom: 1px solid #e2e2e2;
+            padding: 12px 0;          /* reduced from 16px */
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 20px;          /* reduced from 24px */
+            font-weight: 800;
+            color: #ae0011;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;               /* slightly reduced */
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #5d3f3c;
+            font-weight: 500;
+            font-size: 0.875rem;      /* 14px */
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #ae0011;
+        }
+        .btn-outline {
+            border: 2px solid #ae0011;
+            padding: 6px 16px;        /* reduced */
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.875rem;      /* 14px */
+            color: #ae0011;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-outline:hover {
+            background: #ae0011;
+            color: white;
+        }
+
+        /* ----- Hero Section ----- */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 60vh;         /* slightly shorter */
+            padding: 40px 0;          /* reduced */
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 60%);
+            position: relative;
+        }
+        .hero-content {
+            max-width: 600px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #ffece9;
+            color: #ae0011;
+            font-size: 0.75rem;       /* 12px */
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;        /* 40px – standard large heading */
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            color: #ae0011;
+        }
+        .hero p {
+            font-size: 1rem;          /* 16px */
+            color: #5d3f3c;
+            margin-bottom: 24px;
+            max-width: 500px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #ae0011;
+            color: white;
+            padding: 12px 28px;       /* reduced */
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #8a000e;
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1a1c1c;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .btn-secondary:hover {
+            color: #ae0011;
+        }
+        .material-icons {
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        /* ----- Booking Card ----- */
+        .booking-card {
+            background: white;
+            padding: 24px 24px;       /* reduced */
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #e2e2e2;
+        }
+        .booking-tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #e2e2e2;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        .booking-tabs button {
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 0.875rem;      /* 14px */
+            padding: 6px 0;
+            color: #5d3f3c;
+            cursor: pointer;
+        }
+        .booking-tabs .active {
+            color: #ae0011;
+            border-bottom: 2px solid #ae0011;
+        }
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-size: 0.75rem;       /* 12px */
+            font-weight: 600;
+            color: #5d3f3c;
+            letter-spacing: 0.3px;
+        }
+        .form-group input,
+        .form-group select {
+            padding: 10px 14px;       /* reduced */
+            border: 2px solid #e2e2e2;
+            border-radius: 12px;
+            font-size: 0.875rem;      /* 14px */
+            background: #f9f9f9;
+            transition: border 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ae0011;
+            outline: none;
+            background: white;
+        }
+        .btn-search {
+            background: #ae0011;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;       /* reduced */
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .btn-search:hover {
+            background: #8a000e;
+        }
+
+        /* ----- Features ----- */
+        .features {
+            padding: 60px 0;          /* reduced */
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .feature-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .feature-icon {
+            background: #ffece9;
+            padding: 8px;
+            border-radius: 12px;
+            color: #ae0011;
+        }
+        .feature-item h3 {
+            font-size: 1rem;          /* 16px */
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .feature-item p {
+            color: #5d3f3c;
+            font-size: 0.875rem;      /* 14px */
+        }
+
+        /* ----- CTA / Newsletter ----- */
+        .cta {
+            background: #1a1c1c;
+            color: white;
+            padding: 48px 0;          /* reduced */
+            text-align: center;
+            border-radius: 20px;
+            margin: 32px 0;
+        }
+        .cta h2 {
+            font-size: 1.75rem;       /* 28px – standard */
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .cta p {
+            color: #c0c0c0;
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 20px;
+        }
+        .cta-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cta-form input {
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: none;
+            min-width: 240px;
+            font-size: 0.875rem;
+        }
+        .cta-form button {
+            background: #ae0011;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .cta-form button:hover {
+            background: #8a000e;
+        }
+
+        /* ----- Footer ----- */
+        footer {
+            border-top: 1px solid #e2e2e2;
+            padding: 24px 0;
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer .copy {
+            font-size: 0.75rem;       /* 12px */
+            color: #777;
+        }
+        footer .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.75rem;
+        }
+        footer .footer-links a {
+            color: #5d3f3c;
+        }
+        footer .footer-links a:hover {
+            color: #ae0011;
+        }
+
+        /* ----- Responsive adjustments ----- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;      /* 32px on mobile */
+            }
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .cta-form input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <div class="container header-inner">
+        <div class="logo">✈️ Emirates</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Help</a>
+            <!-- Login/Register button links to Flask routes -->
+            <a href="{{ url_for('login') }}" class="btn-outline">Sign In</a>
+            <a href="{{ url_for('register') }}" class="btn-outline" style="background:#ae0011; color:white;">Register</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="container" style="width:100%;">
+        <div class="hero-content">
+            <span class="hero-badge">Premium Experience</span>
+            <h1>Fly Better with <span>Emirates</span></h1>
+            <p>Experience world-class comfort, gourmet dining, and award-winning service on every flight.</p>
+            <div class="hero-actions">
+                <a href="#booking" class="btn-primary">Book Now</a>
+                <a href="#" class="btn-secondary">
+                    <span class="material-icons">play_circle</span> Watch the Experience
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== BOOKING ENGINE ========== -->
+<section id="booking" class="container" style="margin-top:-20px;">
+    <div class="booking-card">
+        <!-- Tabs -->
+        <div class="booking-tabs">
+            <button class="active">Flights</button>
+            <button>Stays</button>
+            <button>Car Rentals</button>
+        </div>
+
+        <!-- Booking Form (submits to Flask main page) -->
+        <form class="booking-form" method="POST" action="{{ url_for('main') }}">
+            <div class="form-group">
+                <label>From</label>
+                <select name="from" required>
+                    <option value="Dubai (DXB)">Dubai (DXB)</option>
+                    <option value="London (LHR)">London (LHR)</option>
+                    <option value="New York (JFK)">New York (JFK)</option>
+                    <option value="Singapore (SIN)">Singapore (SIN)</option>
+                    <option value="Sydney (SYD)">Sydney (SYD)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>To</label>
+                <select name="to" required>
+                    <option value="London (LHR)">London (LHR)</option>
+                    <option value="Dubai (DXB)">Dubai (DXB)</option>
+                    <option value="New York (JFK)">New York (JFK)</option>
+                    <option value="Singapore (SIN)">Singapore (SIN)</option>
+                    <option value="Sydney (SYD)">Sydney (SYD)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Departure Date</label>
+                <input type="date" name="date" required />
+            </div>
+            <div class="form-group">
+                <label>Passengers</label>
+                <input type="number" name="passengers" value="1" min="1" max="9" required />
+            </div>
+            <button type="submit" class="btn-search">
+                <span class="material-icons">search</span> Search
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="container features">
+    <h2 style="font-size:1.5rem; font-weight:700; text-align:center; margin-bottom:8px;">Modern Comfort at 40,000 Feet</h2>
+    <p style="text-align:center; color:#5d3f3c; max-width:600px; margin:0 auto 24px; font-size:1rem;">Every detail designed to make your journey as memorable as the destination.</p>
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon"><span class="material-icons">restaurant</span></div>
+            <div>
+                <h3>Gourmet Dining</h3>
+                <p>Savor cuisine inspired by your destination, prepared by world-class chefs.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><span class="material-icons">personal_video</span></div>
+            <div>
+                <h3>ICE Entertainment</h3>
+                <p>Enjoy 6,500+ channels of movies, shows, music, and games.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><span class="material-icons">bed</span></div>
+            <div>
+                <h3>Private Suites</h3>
+                <p>Relax in your own private suite with lie-flat seats and premium amenities.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA / NEWSLETTER ========== -->
+<section class="container">
+    <div class="cta">
+        <h2>Start Your Journey Today</h2>
+        <p>Join Emirates Skywards for exclusive offers and a more personalized travel experience.</p>
+        <div class="cta-form">
+            <input type="email" placeholder="Your email address" />
+            <button type="button">Subscribe</button>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="container">
+    <div class="copy">© 2025 Emirates Group. All rights reserved.</div>
+    <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Cookies</a>
+    </div>
+</footer>
+
+</body>
+</html>

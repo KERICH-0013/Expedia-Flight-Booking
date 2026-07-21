@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly Emirates – Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+    <style>
+        /* ----- Reset & base ----- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9f9f9;
+            color: #1a1c1c;
+            line-height: 1.6;
+            padding-top: 72px;
+        }
+        a { text-decoration: none; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- Header (fixed) ----- */
+        header {
+            background: white;
+            border-bottom: 1px solid #e2e2e2;
+            padding: 12px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ae0011;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #5d3f3c;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #ae0011; }
+        .btn-outline {
+            border: 2px solid #ae0011;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #ae0011;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-outline:hover {
+            background: #ae0011;
+            color: white;
+        }
+
+        /* ----- Welcome Hero ----- */
+        .welcome-hero {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 60%);
+            padding: 40px 0 60px;
+            margin-top: -20px;
+            border-bottom: 1px solid #e2e2e2;
+        }
+        .welcome-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .welcome-hero h1 span { color: #ae0011; }
+        .welcome-hero p {
+            font-size: 1rem;
+            color: #5d3f3c;
+            max-width: 600px;
+        }
+
+        /* ----- Popular Destinations (compact) ----- */
+        .popular {
+            padding: 30px 0 20px;
+        }
+        .popular-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .popular-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .popular-header .view-all {
+            font-size: 0.85rem;
+            color: #ae0011;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .popular-header .view-all:hover { text-decoration: underline; }
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+        }
+        .popular-card {
+            background: white;
+            border: 1px solid #e2e2e2;
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: default;
+            text-align: center;
+        }
+        .popular-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+        .popular-card .icon {
+            font-size: 2rem;
+            color: #ae0011;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .popular-card .route {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+        .popular-card .price {
+            font-weight: 700;
+            color: #ae0011;
+            font-size: 1.1rem;
+        }
+        .popular-card .book-btn-sm {
+            background: #ae0011;
+            color: white;
+            border: none;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        .popular-card .book-btn-sm:hover {
+            background: #8a000e;
+        }
+
+        /* ----- Flight List Table (full) ----- */
+        .flight-list {
+            padding: 20px 0 40px;
+        }
+        .flight-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .flight-list-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .flight-list-header .route-count {
+            font-size: 0.85rem;
+            color: #777;
+        }
+        .flight-table-wrapper {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e2e2;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .flight-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .flight-table th {
+            background: #f4f4f4;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: #5d3f3c;
+            border-bottom: 2px solid #e2e2e2;
+        }
+        .flight-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .flight-table tr:last-child td {
+            border-bottom: none;
+        }
+        .flight-table tr:hover {
+            background: #f9f9f9;
+        }
+        .flight-table .flight-icon {
+            font-size: 18px;
+            color: #ae0011;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        .flight-table .price {
+            font-weight: 700;
+            color: #ae0011;
+        }
+        .flight-table .book-btn {
+            background: #ae0011;
+            color: white;
+            border: none;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .flight-table .book-btn:hover {
+            background: #8a000e;
+        }
+        .flight-table .book-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ----- Booking Form ----- */
+        .booking-card {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #e2e2e2;
+            margin: 0 0 40px;
+            scroll-margin-top: 80px;
+        }
+        .booking-tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #e2e2e2;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        .booking-tabs button {
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 6px 0;
+            color: #5d3f3c;
+            cursor: pointer;
+        }
+        .booking-tabs .active {
+            color: #ae0011;
+            border-bottom: 2px solid #ae0011;
+        }
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5d3f3c;
+            letter-spacing: 0.3px;
+        }
+        .form-group input,
+        .form-group select {
+            padding: 10px 14px;
+            border: 2px solid #e2e2e2;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            background: #f9f9f9;
+            transition: border 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ae0011;
+            outline: none;
+            background: white;
+        }
+        .btn-search {
+            background: #ae0011;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .btn-search:hover { background: #8a000e; }
+
+        /* ----- Flash messages ----- */
+        .flash-messages { margin: 16px 0; }
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #2e7d32;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 5px solid #17a2b8;
+        }
+
+        /* ----- Hotel CTA (bottom) ----- */
+        .hotel-cta {
+            background: white;
+            border: 1px solid #e2e2e2;
+            border-radius: 16px;
+            padding: 24px 28px;
+            text-align: center;
+            margin: 0 0 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .hotel-cta h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .hotel-cta p {
+            color: #5d3f3c;
+            margin-bottom: 16px;
+        }
+        .hotel-cta .btn-hotel {
+            background: #ae0011;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+        .hotel-cta .btn-hotel:hover {
+            background: #8a000e;
+        }
+
+        /* ----- Footer ----- */
+        footer {
+            border-top: 1px solid #e2e2e2;
+            padding: 24px 0;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer .copy {
+            font-size: 0.75rem;
+            color: #777;
+        }
+        footer .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.75rem;
+        }
+        footer .footer-links a {
+            color: #5d3f3c;
+        }
+        footer .footer-links a:hover { color: #ae0011; }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 768px) {
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .welcome-hero h1 {
+                font-size: 1.8rem;
+            }
+            .popular-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+            .flight-table {
+                font-size: 0.8rem;
+            }
+            .flight-table th, .flight-table td {
+                padding: 8px 10px;
+            }
+            .flight-table .flight-icon {
+                font-size: 16px;
+                margin-right: 4px;
+            }
+        }
+        @media (max-width: 480px) {
+            .popular-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .flight-list-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="container header-inner">
+        <div class="logo">✈️ Emirates</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Help</a>
+            <!-- Hotels link (top nav) -->
+            <a href="{{ url_for('hotels_page') }}">🏨 Hotels</a>
+            <a href="{{ url_for('booking_history') }}">📋 My Bookings</a>
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color:#ae0011; font-weight:600;">🛡️ Admin</a>
+            {% endif %}
+            <a href="{{ url_for('profile') }}" class="btn-outline">👤 Profile</a>
+            <a href="{{ url_for('logout') }}" class="btn-outline" style="background:#ae0011; color:white;">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== WELCOME ===== -->
+<section class="welcome-hero">
+    <div class="container">
+        <h1>Welcome back, <span>{{ name }}</span></h1>
+        <p>Explore our featured destinations or browse all flights below.</p>
+    </div>
+</section>
+
+<!-- ===== FLASH MESSAGES ===== -->
+<div class="container flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+</div>
+
+<!-- ===== POPULAR DESTINATIONS (compact, only first 6) ===== -->
+{% set popular = [] %}
+{% for id, flight in flights.items() %}
+    {% if loop.index <= 6 %}
+        {% set _ = popular.append((id, flight)) %}
+    {% endif %}
+{% endfor %}
+
+<section class="container popular">
+    <div class="popular-header">
+        <h2>⭐ Popular Destinations</h2>
+        <button class="view-all" onclick="document.getElementById('flight-table-section').scrollIntoView({ behavior: 'smooth' });">View All →</button>
+    </div>
+    <div class="popular-grid">
+        {% for id, flight in popular %}
+        <div class="popular-card">
+            <span class="icon material-icons">flight_takeoff</span>
+            <div class="route">{{ flight.from }} → {{ flight.to }}</div>
+            <div class="price">${{ flight.price }}</div>
+            <button class="book-btn-sm" onclick="selectFlight('{{ id }}')">Book</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== FLIGHT LIST TABLE (full) ===== -->
+<section class="container flight-list" id="flight-table-section">
+    <div class="flight-list-header">
+        <h2>📋 All Available Flights</h2>
+        <span class="route-count">{{ flights|length }} routes available</span>
+    </div>
+    <div class="flight-table-wrapper">
+        <table class="flight-table">
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Price</th>
+                    <th style="text-align:center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for id, flight in flights.items() %}
+                <tr>
+                    <td>
+                        <span class="flight-icon material-icons">flight_takeoff</span>
+                        {{ flight.from }}
+                    </td>
+                    <td>
+                        <span class="flight-icon material-icons">flight_land</span>
+                        {{ flight.to }}
+                    </td>
+                    <td class="price">${{ flight.price }}</td>
+                    <td style="text-align:center;">
+                        <button class="book-btn" onclick="selectFlight('{{ id }}')">
+                            Book Now
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ===== BOOKING FORM ===== -->
+<section class="container" id="booking-section">
+    <div class="booking-card">
+        <div class="booking-tabs">
+            <button class="active">Flights</button>
+            <button>Hotels</button>
+            <button>Car Rental</button>
+        </div>
+
+        <form class="booking-form" method="POST" action="{{ url_for('main') }}">
+            <div class="form-group">
+                <label>Select Flight</label>
+                <select name="flight_id" id="flight-select" required>
+                    {% for id, flight in flights.items() %}
+                        <option value="{{ id }}">{{ flight.from }} → {{ flight.to }} ( ${{ flight.price }} )</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Departure Date</label>
+                <input type="date" name="date" required />
+            </div>
+            <div class="form-group">
+                <label>Passengers</label>
+                <input type="number" name="passengers" value="1" min="1" max="9" required />
+            </div>
+            <button type="submit" class="btn-search">
+                <span class="material-icons">search</span> Book
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ===== HOTEL CTA (bottom) ===== -->
+<section class="container">
+    <div class="hotel-cta">
+        <h3>🏨 Looking for a place to stay?</h3>
+        <p>Discover luxury hotels in the world's most exciting destinations.</p>
+        <a href="{{ url_for('hotels_page') }}" class="btn-hotel">Browse Hotels →</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="container">
+    <div class="copy">© 2025 Emirates Group. All rights reserved.</div>
+    <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Cookies</a>
+        <!-- Also add Hotels link in footer -->
+        <a href="{{ url_for('hotels_page') }}">🏨 Hotels</a>
+    </div>
+</footer>
+
+<script>
+    // Function to select a flight in the dropdown and scroll to the booking form
+    function selectFlight(flightId) {
+        const select = document.getElementById('flight-select');
+        if (select) {
+            select.value = flightId;
+        }
+        const bookingSection = document.getElementById('booking-section');
+        if (bookingSection) {
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // Visual feedback for card and table buttons
+    document.querySelectorAll('.popular-card .book-btn-sm, .flight-table .book-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => { this.style.transform = ''; }, 150);
+        });
+    });
+</script>
+
+</body>
+</html>

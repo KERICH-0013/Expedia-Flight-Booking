@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings - Fly Emirates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📋 My Bookings</h2>
+        {% if bookings %}
+            <table>
+                <tr><th>From</th><th>To</th><th>Date</th><th>Passengers</th><th>Price</th></tr>
+                {% for id, booking in bookings.items() %}
+                <tr>
+                    <td>{{ booking.from }}</td>
+                    <td>{{ booking.to }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>{{ booking.passengers }}</td>
+                    <td>${{ booking.price }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No bookings yet. ✈️</p>
+        {% endif %}
+        <a href="{{ url_for('main') }}">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

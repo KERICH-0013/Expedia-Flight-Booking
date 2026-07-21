@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Fly Emirates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>🛡️ Admin Dashboard</h2>
+        <h3>Registered Users</h3>
+        <table>
+            <tr><th>Email</th><th>Name</th><th>Role</th><th>Action</th></tr>
+            {% for email, user in users.items() %}
+            <tr>
+                <td>{{ email }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                    {% if email != session.email %}
+                        <a href="{{ url_for('delete_user', email=email) }}">Delete</a>
+                    {% else %}
+                        (You)
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <h3>All Bookings</h3>
+        <table>
+            <tr><th>User</th><th>From</th><th>To</th><th>Date</th><th>Price</th></tr>
+            {% for id, booking in bookings.items() %}
+            <tr>
+                <td>{{ booking.user }}</td>
+                <td>{{ booking.from }}</td>
+                <td>{{ booking.to }}</td>
+                <td>{{ booking.date }}</td>
+                <td>${{ booking.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('manage_flights') }}">✈️ Manage Flights</a><br>
+        <a href="{{ url_for('main') }}">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

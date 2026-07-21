@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.DS_Store
+.git
+.gitignore
+*.log
+*.db
+*.sqlite3
+*.json   # <-- important: don't copy existing JSON files (they will be created fresh)

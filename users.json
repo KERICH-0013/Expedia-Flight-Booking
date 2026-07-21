@@ -1,0 +1,11 @@
+{
+    "resident@gmail.com": {
+        "name": "resident",
+        "password": "Admin@123"
+    },
+    "labankipkoechkerich@gmail.com": {
+        "name": "Laban Kipkoech kerich",
+        "password": "12345678",
+        "role": "user"
+    }
+}

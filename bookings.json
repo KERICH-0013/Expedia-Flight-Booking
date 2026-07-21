@@ -1,0 +1,52 @@
+{
+    "BK-20260721123820": {
+        "user": "resident@gmail.com",
+        "flight_id": "DXB-LHR",
+        "from": "Dubai (DXB)",
+        "to": "London (LHR)",
+        "date": "2026-07-29",
+        "passengers": 1,
+        "price": 450,
+        "booked_at": "2026-07-21T12:38:20.530287"
+    },
+    "BK-20260721124358": {
+        "user": "resident@gmail.com",
+        "flight_id": "DXB-LHR",
+        "from": "Dubai (DXB)",
+        "to": "London (LHR)",
+        "date": "2026-07-29",
+        "passengers": 1,
+        "price": 450,
+        "booked_at": "2026-07-21T12:43:58.573757"
+    },
+    "BK-20260721130106": {
+        "user": "resident@gmail.com",
+        "flight_id": "DXB-CDG",
+        "from": "Dubai (DXB)",
+        "to": "Paris (CDG)",
+        "date": "2026-07-23",
+        "passengers": 1,
+        "price": 480,
+        "booked_at": "2026-07-21T13:01:06.732437"
+    },
+    "BK-20260721210337": {
+        "user": "labankipkoechkerich@gmail.com",
+        "flight_id": "DXB-FRA",
+        "from": "Dubai (DXB)",
+        "to": "Frankfurt (FRA)",
+        "date": "2026-07-23",
+        "passengers": 1,
+        "price": 520,
+        "booked_at": "2026-07-21T21:03:37.477831"
+    },
+    "BK-20260721210633": {
+        "user": "labankipkoechkerich@gmail.com",
+        "flight_id": "DXB-GRU",
+        "from": "Dubai (DXB)",
+        "to": "Sao Paulo (GRU)",
+        "date": "2026-08-01",
+        "passengers": 1,
+        "price": 880,
+        "booked_at": "2026-07-21T21:06:33.416718"
+    }
+}

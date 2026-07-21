@@ -1,0 +1,8 @@
+{
+  "h1": {"name": "Burj Al Arab", "location": "Dubai, UAE", "country": "UAE", "price": 1200, "rating": 5, "image": "", "description": "The world's most luxurious hotel."},
+  "h2": {"name": "The Ritz London", "location": "London, UK", "country": "UK", "price": 850, "rating": 5, "image": "", "description": "Iconic luxury in the heart of Mayfair."},
+  "h3": {"name": "Marina Bay Sands", "location": "Singapore", "country": "Singapore", "price": 650, "rating": 5, "image": "", "description": "Infinity pool overlooking the city."},
+  "h4": {"name": "Four Seasons New York", "location": "New York, USA", "country": "USA", "price": 900, "rating": 5, "image": "", "description": "Timeless elegance in Manhattan."},
+  "h5": {"name": "Atlantis The Palm", "location": "Dubai, UAE", "country": "UAE", "price": 750, "rating": 4.5, "image": "", "description": "Waterpark and marine adventures."},
+  "h6": {"name": "The Savoy", "location": "London, UK", "country": "UK", "price": 700, "rating": 4.5, "image": "", "description": "Art Deco landmark on the Strand."}
+}

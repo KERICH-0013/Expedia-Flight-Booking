@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Flights - Fly Emirates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>✈️ Manage Flights</h2>
+        <form method="POST">
+            <label>Flight ID (e.g., DXB-LHR)</label>
+            <input type="text" name="flight_id" required>
+            <label>From</label>
+            <input type="text" name="from" required>
+            <label>To</label>
+            <input type="text" name="to" required>
+            <label>Price ($)</label>
+            <input type="number" name="price" required>
+            <button type="submit">Add / Update Flight</button>
+        </form>
+        <h3>Existing Flights</h3>
+        <table>
+            <tr><th>ID</th><th>From</th><th>To</th><th>Price</th><th>Action</th></tr>
+            {% for id, flight in flights.items() %}
+            <tr>
+                <td>{{ id }}</td>
+                <td>{{ flight.from }}</td>
+                <td>{{ flight.to }}</td>
+                <td>${{ flight.price }}</td>
+                <td><a href="{{ url_for('delete_flight', flight_id=id) }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Admin</a>
+    </div>
+</body>
+</html>

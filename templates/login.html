@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – Fly Emirates</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { background: white; padding: 35px 30px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); max-width: 420px; width: 100%; }
+        h2 { color: #d71921; margin-bottom: 5px; }
+        .sub { color: #777; margin-bottom: 20px; }
+        label { display: block; font-weight: 600; font-size: 0.85rem; margin-top: 15px; }
+        input { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; margin-top: 5px; }
+        input:focus { border-color: #d71921; outline: none; }
+        .btn { width: 100%; padding: 14px; background: #d71921; color: white; border: none; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 25px; }
+        .btn:hover { background: #b01018; }
+        .error { background: #ffe6e6; color: #d71921; padding: 10px; border-radius: 8px; margin-top: 15px; text-align: center; }
+        .success { background: #e6f7e6; color: #1e4a1e; padding: 10px; border-radius: 8px; margin-top: 15px; text-align: center; }
+        .switch { text-align: center; margin-top: 20px; color: #555; }
+        .switch a { color: #d71921; font-weight: 700; cursor: pointer; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>👋 Welcome Back</h2>
+        <p class="sub">Sign in to book your next flight</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="success">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="ahmed@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+
+        <div class="switch">
+            New here? <a href="{{ url_for('register') }}">Create an Account</a>
+        </div>
+    </div>
+</body>
+</html>

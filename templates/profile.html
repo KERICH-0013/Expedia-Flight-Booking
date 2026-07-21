@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - Fly Emirates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>👤 Edit Profile</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+            <label>New Password (leave blank to keep current)</label>
+            <input type="password" name="password" placeholder="Min 6 characters">
+            <label>Confirm New Password</label>
+            <input type="password" name="confirm">
+            <button type="submit">Update Profile</button>
+        </form>
+        <a href="{{ url_for('main') }}">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

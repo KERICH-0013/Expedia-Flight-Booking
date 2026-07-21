@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly Emirates – Hotels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f9f9f9; color: #1a1c1c; padding-top: 72px; }
+        a { text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            background: white; border-bottom: 1px solid #e2e2e2; padding: 12px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .logo { font-size: 20px; font-weight: 800; color: #ae0011; }
+        .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #5d3f3c; font-weight: 500; font-size: 0.875rem; transition: color 0.2s; }
+        .nav-links a:hover { color: #ae0011; }
+        .btn-outline { border: 2px solid #ae0011; padding: 6px 16px; border-radius: 30px; font-weight: 600; font-size: 0.875rem; color: #ae0011; transition: background 0.2s, color 0.2s; }
+        .btn-outline:hover { background: #ae0011; color: white; }
+
+        .page-title { padding: 30px 0 16px; }
+        .page-title h1 { font-size: 1.6rem; font-weight: 800; }
+        .page-title p { color: #5d3f3c; font-size: 0.9rem; }
+
+        .flash-messages { margin: 12px 0; }
+        .alert { padding: 10px 16px; border-radius: 8px; font-weight: 500; margin-bottom: 6px; font-size: 0.9rem; }
+        .alert-success { background: #d4edda; color: #155724; border-left: 5px solid #2e7d32; }
+        .alert-error { background: #f8d7da; color: #721c24; border-left: 5px solid #dc3545; }
+
+        /* ----- Table styles ----- */
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e2e2;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            margin: 16px 0 40px;
+        }
+        .hotel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .hotel-table th {
+            background: #f4f4f4;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 700;
+            color: #5d3f3c;
+            border-bottom: 2px solid #e2e2e2;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .hotel-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+        .hotel-table tr:last-child td {
+            border-bottom: none;
+        }
+        .hotel-table tr:hover {
+            background: #f9f9f9;
+        }
+        .hotel-table .rating {
+            color: #f5a623;
+            font-weight: 600;
+        }
+        .hotel-table .price {
+            font-weight: 700;
+            color: #ae0011;
+            white-space: nowrap;
+        }
+        .hotel-table .book-btn {
+            background: #ae0011;
+            color: white;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .hotel-table .book-btn:hover {
+            background: #8a000e;
+        }
+        .hotel-table .description {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #666;
+        }
+
+        /* Expandable booking form row */
+        .booking-form-row {
+            display: none;
+        }
+        .booking-form-row.active {
+            display: table-row;
+        }
+        .booking-form-row td {
+            padding: 12px 14px;
+            background: #fafafa;
+            border-top: 1px solid #e2e2e2;
+        }
+        .booking-form-inline {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .booking-form-inline .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .booking-form-inline label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #5d3f3c;
+        }
+        .booking-form-inline input {
+            padding: 6px 10px;
+            border: 2px solid #e2e2e2;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            background: white;
+            width: 140px;
+        }
+        .booking-form-inline input:focus {
+            border-color: #ae0011;
+            outline: none;
+        }
+        .booking-form-inline .submit-btn {
+            background: #1a1c1c;
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            height: 36px;
+        }
+        .booking-form-inline .submit-btn:hover {
+            background: #2d2d44;
+        }
+        .booking-form-inline .cancel-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 0.8rem;
+            cursor: pointer;
+            padding: 6px 12px;
+        }
+        .booking-form-inline .cancel-btn:hover {
+            color: #ae0011;
+        }
+
+        footer {
+            border-top: 1px solid #e2e2e2;
+            padding: 20px 0;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer .copy { font-size: 0.75rem; color: #777; }
+        footer .footer-links { display: flex; gap: 20px; font-size: 0.75rem; }
+        footer .footer-links a { color: #5d3f3c; }
+        footer .footer-links a:hover { color: #ae0011; }
+
+        @media (max-width: 768px) {
+            .header-inner { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .hotel-table { font-size: 0.75rem; }
+            .hotel-table th, .hotel-table td { padding: 6px 8px; }
+            .booking-form-inline { flex-direction: column; align-items: stretch; }
+            .booking-form-inline input { width: 100%; }
+            .hotel-table .description { max-width: 100px; }
+        }
+        @media (max-width: 480px) {
+            .hotel-table .description { max-width: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="container header-inner">
+        <div class="logo">✈️ Emirates</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('main') }}">Flights</a>
+            <a href="{{ url_for('hotels_page') }}" style="color:#ae0011; font-weight:600;">🏨 Hotels</a>
+            <a href="#">Cars</a>
+            <a href="{{ url_for('booking_history') }}">📋 My Bookings</a>
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="color:#ae0011; font-weight:600;">🛡️ Admin</a>
+            {% endif %}
+            <a href="{{ url_for('profile') }}" class="btn-outline">👤 Profile</a>
+            <a href="{{ url_for('logout') }}" class="btn-outline" style="background:#ae0011; color:white;">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== PAGE TITLE ===== -->
+<div class="container page-title">
+    <h1>🏨 Hotels</h1>
+    <p>Browse and book premium accommodations.</p>
+</div>
+
+<!-- ===== FLASH MESSAGES ===== -->
+<div class="container flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+</div>
+
+<!-- ===== HOTEL TABLE ===== -->
+<div class="container">
+    <div class="table-wrapper">
+        <table class="hotel-table">
+            <thead>
+                <tr>
+                    <th>Hotel</th>
+                    <th>Location</th>
+                    <th>Rating</th>
+                    <th>Price / night</th>
+                    <th>Description</th>
+                    <th style="text-align:center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for id, hotel in hotels.items() %}
+                <tr class="hotel-row" data-hotel-id="{{ id }}">
+                    <td><strong>{{ hotel.name }}</strong></td>
+                    <td>{{ hotel.location }}</td>
+                    <td class="rating">⭐ {{ hotel.rating }}</td>
+                    <td class="price">${{ hotel.price }}</td>
+                    <td class="description">{{ hotel.description }}</td>
+                    <td style="text-align:center;">
+                        <button class="book-btn" onclick="toggleBookingForm('{{ id }}')">Book</button>
+                    </td>
+                </tr>
+                <!-- Expandable booking form row -->
+                <tr class="booking-form-row" id="form-row-{{ id }}">
+                    <td colspan="6">
+                        <form class="booking-form-inline" method="POST" action="{{ url_for('book_hotel') }}">
+                            <input type="hidden" name="hotel_id" value="{{ id }}">
+                            <div class="form-group">
+                                <label>Check‑in</label>
+                                <input type="date" name="check_in" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Check‑out</label>
+                                <input type="date" name="check_out" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Guests</label>
+                                <input type="number" name="guests" value="1" min="1" max="10" required />
+                            </div>
+                            <button type="submit" class="submit-btn">Confirm Booking</button>
+                            <button type="button" class="cancel-btn" onclick="toggleBookingForm('{{ id }}')">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="container">
+    <div class="copy">© 2025 Emirates Group. All rights reserved.</div>
+    <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Cookies</a>
+    </div>
+</footer>
+
+<script>
+    function toggleBookingForm(hotelId) {
+        const row = document.getElementById('form-row-' + hotelId);
+        if (!row) return;
+
+        // Close any other open forms
+        document.querySelectorAll('.booking-form-row.active').forEach(el => {
+            if (el.id !== 'form-row-' + hotelId) el.classList.remove('active');
+        });
+
+        row.classList.toggle('active');
+
+        // If opened, set default dates to tomorrow and day after
+        if (row.classList.contains('active')) {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dayAfter = new Date(today);
+            dayAfter.setDate(dayAfter.getDate() + 2);
+
+            const checkIn = row.querySelector('input[name="check_in"]');
+            const checkOut = row.querySelector('input[name="check_out"]');
+            if (checkIn && !checkIn.value) {
+                checkIn.value = tomorrow.toISOString().split('T')[0];
+            }
+            if (checkOut && !checkOut.value) {
+                checkOut.value = dayAfter.toISOString().split('T')[0];
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

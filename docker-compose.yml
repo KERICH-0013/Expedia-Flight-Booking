@@ -1,0 +1,10 @@
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app   # mount current folder for live updates (development)
+    environment:
+      - FLASK_ENV=development

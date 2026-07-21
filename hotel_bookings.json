@@ -1,0 +1,38 @@
+{
+    "HB-20260721205821": {
+        "user": "labankipkoechkerich@gmail.com",
+        "hotel_id": "h1",
+        "hotel_name": "Burj Al Arab",
+        "location": "Dubai, UAE",
+        "check_in": "2026-07-22",
+        "check_out": "2026-07-23",
+        "guests": 1,
+        "nights": 1,
+        "price": 1200,
+        "booked_at": "2026-07-21T20:58:21.349276"
+    },
+    "HB-20260721210351": {
+        "user": "labankipkoechkerich@gmail.com",
+        "hotel_id": "h3",
+        "hotel_name": "Marina Bay Sands",
+        "location": "Singapore",
+        "check_in": "2026-07-22",
+        "check_out": "2026-07-23",
+        "guests": 1,
+        "nights": 1,
+        "price": 650,
+        "booked_at": "2026-07-21T21:03:51.755635"
+    },
+    "HB-20260721210647": {
+        "user": "labankipkoechkerich@gmail.com",
+        "hotel_id": "h1",
+        "hotel_name": "Burj Al Arab",
+        "location": "Dubai, UAE",
+        "check_in": "2026-07-22",
+        "check_out": "2026-07-23",
+        "guests": 1,
+        "nights": 1,
+        "price": 1200,
+        "booked_at": "2026-07-21T21:06:47.848085"
+    }
+}
